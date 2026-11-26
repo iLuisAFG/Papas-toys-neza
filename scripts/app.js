@@ -383,28 +383,25 @@
     const notesInput = document.getElementById('order-notes');
     orderState.notes = notesInput ? notesInput.value.trim() : '';
 
-    let toppingsText = 'Ninguno adicional';
+    let toppingsText = 'Ninguno';
     if (orderState.toppings.length > 0) {
-      toppingsText = orderState.toppings.map(t => `• ${t.name}`).join('\n   ');
+      toppingsText = orderState.toppings.map(t => `- ${t.name}`).join('\n');
     }
 
     const singleUnitPrice = orderState.basePrice + orderState.sizeExtra + orderState.toppings.reduce((acc, t) => acc + t.price, 0);
     const total = singleUnitPrice * orderState.quantity;
 
-    // Mensaje estructurado con flow callejero profesional
-    let msg = `🍟 *¡HOLA PAPÁ TOY! QUIERO UN PEDIDO CON FLOW* 🍟\n`;
-    msg += `━━━━━━━━━━━━━━━━━━━━━\n`;
-    msg += `📦 *Producto:* ${orderState.productName}\n`;
-    msg += `📏 *Tamaño:* ${orderState.size}\n`;
-    msg += `🔢 *Cantidad:* ${orderState.quantity}\n`;
-    msg += `🧀 *Toppings:* \n   ${toppingsText}\n`;
+    // Mensaje limpio, discreto y sin caracteres especiales que se corrompan
+    let msg = `Hola Papá Toy, me gustaría hacer el siguiente pedido:\n\n`;
+    msg += `*Producto:* ${orderState.productName}\n`;
+    msg += `*Tamaño:* ${orderState.size}\n`;
+    msg += `*Cantidad:* ${orderState.quantity}\n`;
+    msg += `*Toppings:*\n${toppingsText}\n`;
     if (orderState.notes) {
-      msg += `📝 *Instrucciones:* ${orderState.notes}\n`;
+      msg += `*Notas:* ${orderState.notes}\n`;
     }
-    msg += `━━━━━━━━━━━━━━━━━━━━━\n`;
-    msg += `💰 *Total estimado:* $${total} ${CONFIG.currency}\n`;
-    msg += `━━━━━━━━━━━━━━━━━━━━━\n`;
-    msg += `📍 *¿Me confirman tiempo estimado de preparación?* ¡Muchas gracias! 🙌`;
+    msg += `\n*Total estimado:* $${total} ${CONFIG.currency}\n\n`;
+    msg += `¿Me confirman disponibilidad y tiempo aproximado? Muchas gracias.`;
 
     const encodedMsg = encodeURIComponent(msg);
     const whatsappUrl = `https://wa.me/${CONFIG.whatsappNumber}?text=${encodedMsg}`;
