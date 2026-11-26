@@ -398,16 +398,17 @@ p {
   transition: transform 280ms var(--ease-spring), opacity 250ms var(--ease-out);
 }
 
-/* Toast Notificación */
+/* Toast Notificación: Posicionado justo ARRIBA del botón flotante de Mi Carrito */
 .toast-container {
   position: fixed;
-  bottom: 24px;
+  bottom: 96px; /* Despeja el botón de Mi Carrito (bottom 24px + 54px altura + 18px margen) */
   right: 24px;
   z-index: 9999;
   display: flex;
   flex-direction: column;
   gap: 10px;
   pointer-events: none;
+  max-width: calc(100vw - 48px);
 }
 
 .toast-item {

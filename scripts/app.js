@@ -43,7 +43,7 @@
       if (!container) return;
 
       const toastEl = document.createElement('div');
-      toastEl.className = 'toast-item flex items-center gap-3 bg-[#101A30] text-white px-5 py-3.5 rounded-2xl shadow-xl border border-white/10 opacity-0 transform translate-y-4';
+      toastEl.className = 'toast-item flex items-center gap-3 bg-[#101A30]/95 backdrop-blur-md text-white px-5 py-3.5 rounded-2xl shadow-2xl border border-white/20 opacity-0 transform translate-y-3';
       
       const icon = type === 'success' 
         ? '<span class="text-xl">🍟</span>' 
