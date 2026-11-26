@@ -11,8 +11,8 @@
   // Configuración Centralizada (Fácil de actualizar sin tocar el core)
   const CONFIG = {
     // Número oficial de WhatsApp (Formato internacional sin signos: Código país + número)
-    // Reemplaza este valor con el número oficial del negocio cuando esté disponible.
-    whatsappNumber: '5215500000000',
+    whatsappNumber: '5215537098284',
+    whatsappDisplay: '+52 1 55 3709 8284',
     currency: 'MXN',
     storeName: 'Papá Toy',
     defaultProduct: {
