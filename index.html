@@ -82,10 +82,16 @@
           </div>
         </div>
 
-        <!-- Botón CTA y Menú Móvil -->
-        <div class="flex items-center gap-3">
+        <!-- Botón CTA, Carrito y Menú Móvil -->
+        <div class="flex items-center gap-2.5 sm:gap-3">
+          <!-- Botón Carrito en Navbar -->
+          <button onclick="window.openCartDrawer()" class="btn-tactile p-2 rounded-full text-current hover:text-[#F4510B] relative transition-colors" aria-label="Abrir carrito de compras">
+            <span class="text-xl select-none">🛒</span>
+            <span id="nav-cart-badge" class="absolute -top-1 -right-1 bg-[#F4510B] text-white text-[10px] font-black w-4 h-4 rounded-full flex items-center justify-center shadow-sm">0</span>
+          </button>
+
           <!-- CTA WhatsApp Desktop -->
-          <button onclick="window.openOrderModal()" class="btn-tactile btn-orange-glow bg-[#F4510B] hover:bg-[#DC3E00] text-white text-sm sm:text-base font-bold px-5 sm:px-6 py-2.5 sm:py-3 rounded-full flex items-center gap-2 shadow-lg">
+          <button onclick="window.openOrderModal()" class="btn-tactile btn-orange-glow bg-[#F4510B] hover:bg-[#DC3E00] text-white text-sm sm:text-base font-bold px-4 sm:px-6 py-2 sm:py-2.5 rounded-full flex items-center gap-2 shadow-lg">
             <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24">
               <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.007c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86.174.086.275.073.376-.044.101-.116.433-.506.549-.68.116-.173.231-.145.39-.086s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824zm-3.423-14.416c-6.627 0-12 5.373-12 12 0 2.159.57 4.184 1.564 5.938l-1.564 5.822 5.955-1.561c1.716.94 3.676 1.477 5.767 1.477 6.627 0 12-5.373 12-12s-5.373-12-12-12z"/>
             </svg>
@@ -358,13 +364,16 @@
               El clásico que nunca falla. Doraditas, sazonadas a la perfección con sal fina, queso cheddar y aderezo especial.
             </p>
           </div>
-          <!-- CTA Personalizar -->
-          <button onclick="window.openCustomizer('Papas Clásicas', 65, '', 'El clásico que nunca falla')" class="btn-tactile w-full bg-[#101A30] hover:bg-[#F4510B] text-white text-sm font-bold py-2.5 rounded-xl flex items-center justify-center gap-2 transition-colors">
-            <span>Pedir Ahora</span>
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 4v16m8-8H4"/>
-            </svg>
-          </button>
+          <!-- CTA Añadir al Carrito con Animación y Personalizar -->
+          <div class="flex flex-col gap-2 mt-auto">
+            <button onclick="window.addToCartDirect(this, 'Papas Clásicas', 65, 'Chica')" class="btn-tactile menu-add-btn w-full bg-[#101A30] hover:bg-[#F4510B] text-white text-sm font-bold py-2.5 sm:py-3 rounded-2xl flex items-center justify-center gap-2 transition-all duration-200 active:scale-95 shadow-md">
+              <span>Añadir al carrito</span>
+              <span class="text-base select-none">🍟</span>
+            </button>
+            <button onclick="window.openCustomizer('Papas Clásicas', 65, '', 'El clásico que nunca falla')" class="text-xs text-center text-[#101A30]/75 hover:text-[#F4510B] font-bold py-1 underline underline-offset-2 transition-colors block w-full">
+              Personalizar tamaño y toppings ⚙️
+            </button>
+          </div>
         </div>
 
         <!-- Tarjeta 2: Papas con Salchicha -->
@@ -385,12 +394,15 @@
               Más sabor, más flow. Trozos de salchicha asada a la plancha, cebollita crujiente y toque ahumado.
             </p>
           </div>
-          <button onclick="window.openCustomizer('Papas con Salchicha', 80, '', 'Más sabor, más flow')" class="btn-tactile w-full bg-[#101A30] hover:bg-[#F4510B] text-white text-sm font-bold py-2.5 rounded-xl flex items-center justify-center gap-2 transition-colors">
-            <span>Pedir Ahora</span>
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 4v16m8-8H4"/>
-            </svg>
-          </button>
+          <div class="flex flex-col gap-2 mt-auto">
+            <button onclick="window.addToCartDirect(this, 'Papas con Salchicha', 80, 'Chica')" class="btn-tactile menu-add-btn w-full bg-[#101A30] hover:bg-[#F4510B] text-white text-sm font-bold py-2.5 sm:py-3 rounded-2xl flex items-center justify-center gap-2 transition-all duration-200 active:scale-95 shadow-md">
+              <span>Añadir al carrito</span>
+              <span class="text-base select-none">🍟</span>
+            </button>
+            <button onclick="window.openCustomizer('Papas con Salchicha', 80, '', 'Más sabor, más flow')" class="text-xs text-center text-[#101A30]/75 hover:text-[#F4510B] font-bold py-1 underline underline-offset-2 transition-colors block w-full">
+              Personalizar tamaño y toppings ⚙️
+            </button>
+          </div>
         </div>
 
         <!-- Tarjeta 3: Papas con Cheetos -->
@@ -411,12 +423,15 @@
               Crujientes y deliciosas. Capa generosa de queso amarillo líquido y lluvia de Cheetos Flamin' Hot molidos al momento.
             </p>
           </div>
-          <button onclick="window.openCustomizer('Papas con Cheetos', 85, '', 'Crujientes y deliciosas')" class="btn-tactile w-full bg-[#101A30] hover:bg-[#F4510B] text-white text-sm font-bold py-2.5 rounded-xl flex items-center justify-center gap-2 transition-colors">
-            <span>Pedir Ahora</span>
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 4v16m8-8H4"/>
-            </svg>
-          </button>
+          <div class="flex flex-col gap-2 mt-auto">
+            <button onclick="window.addToCartDirect(this, 'Papas con Cheetos', 85, 'Chica')" class="btn-tactile menu-add-btn w-full bg-[#101A30] hover:bg-[#F4510B] text-white text-sm font-bold py-2.5 sm:py-3 rounded-2xl flex items-center justify-center gap-2 transition-all duration-200 active:scale-95 shadow-md">
+              <span>Añadir al carrito</span>
+              <span class="text-base select-none">🍟</span>
+            </button>
+            <button onclick="window.openCustomizer('Papas con Cheetos', 85, '', 'Crujientes y deliciosas')" class="text-xs text-center text-[#101A30]/75 hover:text-[#F4510B] font-bold py-1 underline underline-offset-2 transition-colors block w-full">
+              Personalizar tamaño y toppings ⚙️
+            </button>
+          </div>
         </div>
 
         <!-- Tarjeta 4: Papas Especiales -->
@@ -437,12 +452,15 @@
               Para los más atrevidos. La combinación legendaria: tocino ahumado, salchicha, queso doble y salsas secretas.
             </p>
           </div>
-          <button onclick="window.openCustomizer('Papas Especiales', 95, '', 'Para los más atrevidos')" class="btn-tactile w-full bg-[#101A30] hover:bg-[#F4510B] text-white text-sm font-bold py-2.5 rounded-xl flex items-center justify-center gap-2 transition-colors">
-            <span>Pedir Ahora</span>
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 4v16m8-8H4"/>
-            </svg>
-          </button>
+          <div class="flex flex-col gap-2 mt-auto">
+            <button onclick="window.addToCartDirect(this, 'Papas Especiales', 95, 'Chica')" class="btn-tactile menu-add-btn w-full bg-[#101A30] hover:bg-[#F4510B] text-white text-sm font-bold py-2.5 sm:py-3 rounded-2xl flex items-center justify-center gap-2 transition-all duration-200 active:scale-95 shadow-md">
+              <span>Añadir al carrito</span>
+              <span class="text-base select-none">🍟</span>
+            </button>
+            <button onclick="window.openCustomizer('Papas Especiales', 95, '', 'Para los más atrevidos')" class="text-xs text-center text-[#101A30]/75 hover:text-[#F4510B] font-bold py-1 underline underline-offset-2 transition-colors block w-full">
+              Personalizar tamaño y toppings ⚙️
+            </button>
+          </div>
         </div>
 
       </div>
@@ -1023,18 +1041,89 @@
         </div>
       </div>
 
-      <!-- Botón de Confirmación WhatsApp -->
-      <div class="mt-6">
-        <button onclick="window.sendWhatsAppOrder()" class="btn-tactile btn-orange-glow w-full bg-[#F4510B] hover:bg-[#DC3E00] text-white font-extrabold py-3.5 rounded-2xl flex items-center justify-center gap-3 shadow-lg text-base">
-          <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24">
-            <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.007c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86.174.086.275.073.376-.044.101-.116.433-.506.549-.68.116-.173.231-.145.39-.086s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824zm-3.423-14.416c-6.627 0-12 5.373-12 12 0 2.159.57 4.184 1.564 5.938l-1.564 5.822 5.955-1.561c1.716.94 3.676 1.477 5.767 1.477 6.627 0 12-5.373 12-12s-5.373-12-12-12z"/>
-          </svg>
-          <span>Confirmar y Enviar a WhatsApp</span>
+      <!-- Botones de Acción Modal: Añadir al Carrito y Enviar Directo -->
+      <div class="mt-6 flex flex-col gap-2.5">
+        <button id="modal-add-cart-btn" onclick="window.addConfiguredItemToCart(this)" class="btn-tactile btn-orange-glow w-full bg-[#F4510B] hover:bg-[#DC3E00] text-white font-extrabold py-3.5 rounded-2xl flex items-center justify-center gap-2.5 shadow-lg text-base">
+          <span class="text-xl select-none">🍟</span>
+          <span>Añadir al carrito</span>
         </button>
-        <p class="text-[11px] text-center text-slate-500 font-medium mt-2">
-          Envío directo al WhatsApp oficial de Papá Toy (+52 1 55 3709 8284)
-        </p>
+        <button onclick="window.sendWhatsAppOrder()" class="text-xs text-center text-slate-500 hover:text-[#F4510B] font-bold py-1.5 transition-colors block w-full">
+          O enviar solo este pedido directo a WhatsApp ↗
+        </button>
       </div>
+
+    </div>
+  </div>
+
+  <!-- =======================================================================
+       J. BOTÓN FLOTANTE DEL CARRITO DE COMPRAS
+       ======================================================================= -->
+  <aside aria-label="Carrito de compras flotante" class="fixed bottom-6 right-6 z-40">
+    <button id="floating-cart-btn" onclick="window.openCartDrawer()" class="btn-tactile flex items-center gap-3 bg-[#101A30] hover:bg-[#1a284a] text-white px-5 py-3 rounded-full shadow-2xl border-2 border-[#F4510B]/60 transition-all duration-300 group hover:scale-105 active:scale-95" aria-label="Abrir carrito de compras">
+      <div class="relative flex items-center justify-center">
+        <span class="text-2xl filter drop-shadow select-none">🛒</span>
+        <span id="cart-count-badge" class="absolute -top-2.5 -right-2.5 bg-[#F4510B] text-white text-[11px] font-black w-5 h-5 rounded-full flex items-center justify-center shadow-md transform transition-transform duration-200">0</span>
+      </div>
+      <div class="flex flex-col text-left">
+        <span class="text-[10px] font-bold text-slate-300 uppercase tracking-wider leading-none">Mi Carrito</span>
+        <span id="cart-total-badge" class="font-display text-sm text-[#F4510B] leading-tight font-bold">$0 MXN</span>
+      </div>
+    </button>
+  </aside>
+
+  <!-- =======================================================================
+       K. DRAWER / PANEL LATERAL DEL CARRITO
+       ======================================================================= -->
+  <div id="cart-drawer" class="fixed inset-0 z-50 hidden overflow-hidden" role="dialog" aria-modal="true" aria-labelledby="cart-title">
+    <!-- Backdrop -->
+    <div id="cart-backdrop" onclick="window.closeCartDrawer()" class="absolute inset-0 bg-black/60 backdrop-blur-sm opacity-0 transition-opacity duration-300 ease-out"></div>
+
+    <!-- Panel Lateral Deslizante -->
+    <div class="fixed inset-y-0 right-0 max-w-full flex pl-6 sm:pl-10">
+      <div class="cart-panel w-screen max-w-md bg-white shadow-2xl flex flex-col transform translate-x-full transition-transform duration-300 ease-out">
+        
+        <!-- Header Carrito -->
+        <div class="p-5 sm:p-6 bg-[#101A30] text-white flex items-center justify-between border-b border-white/10">
+          <div class="flex items-center gap-2.5">
+            <span class="text-2xl select-none">🍟</span>
+            <div>
+              <h3 id="cart-title" class="font-display text-xl sm:text-2xl text-white">Tu Carrito con Flow</h3>
+              <p class="text-xs text-slate-300 font-medium">Papas preparadas Papá Toy</p>
+            </div>
+          </div>
+          <button onclick="window.closeCartDrawer()" class="w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-white transition-colors text-sm font-bold" aria-label="Cerrar carrito">
+            ✕
+          </button>
+        </div>
+
+        <!-- Lista de Items en Carrito -->
+        <div id="cart-items-list" class="flex-1 overflow-y-auto p-4 sm:p-6 space-y-3 bg-slate-50">
+          <!-- Generado dinámicamente -->
+        </div>
+
+        <!-- Footer Carrito con Checkout -->
+        <div class="p-5 sm:p-6 bg-white border-t border-slate-200 flex flex-col gap-4 shadow-xl">
+          <div class="flex items-center justify-between">
+            <span class="text-sm font-semibold text-slate-600">Total estimado:</span>
+            <span id="cart-grand-total" class="font-display text-2xl text-[#F4510B] font-bold">$0 MXN</span>
+          </div>
+
+          <button id="cart-checkout-btn" onclick="window.checkoutWhatsAppCart()" class="btn-tactile btn-orange-glow w-full bg-[#F4510B] hover:bg-[#DC3E00] text-white font-extrabold py-3.5 rounded-2xl flex items-center justify-center gap-3 shadow-lg text-base">
+            <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24">
+              <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.007c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86.174.086.275.073.376-.044.101-.116.433-.506.549-.68.116-.173.231-.145.39-.086s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824zm-3.423-14.416c-6.627 0-12 5.373-12 12 0 2.159.57 4.184 1.564 5.938l-1.564 5.822 5.955-1.561c1.716.94 3.676 1.477 5.767 1.477 6.627 0 12-5.373 12-12s-5.373-12-12-12z"/>
+            </svg>
+            <span>Pedir Carrito por WhatsApp</span>
+          </button>
+
+          <div class="flex items-center justify-between text-xs text-slate-400 font-medium">
+            <span>Envío directo al WhatsApp oficial</span>
+            <button onclick="window.clearCart()" class="hover:text-rose-500 transition-colors underline">Vaciar carrito</button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
 
     </div>
   </div>
