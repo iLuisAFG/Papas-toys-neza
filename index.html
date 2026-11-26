@@ -1,0 +1,1036 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Papá Toy | Papas Preparadas con Todo el Flow</title>
+  <meta name="description" content="El antojo perfecto con el sabor único de Papá Toy. Papas preparadas crujientes, queso fundido, Cheetos Flamin' Hot, salchicha y salsas secretas. ¡Pide por WhatsApp!">
+  <meta name="theme-color" content="#F4510B">
+
+  <!-- Open Graph / Meta de Redes -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Papá Toy | Papas Preparadas con Todo el Flow">
+  <meta property="og:description" content="El antojo perfecto con el sabor único de Papá Toy. Crujientes, abundantes y con todo el flow callejero.">
+  <meta property="og:image" content="assets/hero-comp-hd.png">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="assets/logo.png">
+
+  <!-- Google Fonts Preconnect & Stylesheets -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Kalam:wght@400;700&family=Lilita+One&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              orange: '#F4510B',
+              orangeHover: '#DC3E00',
+              orangeLight: '#FFF0E8',
+              navy: '#101A30',
+              navyCard: '#172442',
+              navyLight: '#213259',
+              cream: '#FFF5E4',
+              creamSurface: '#FEEBD0',
+              creamCard: '#FBDEBE',
+              creamBorder: '#F0C49B',
+              yellow: '#FF9F1C',
+              gold: '#FFAA00'
+            }
+          },
+          fontFamily: {
+            display: ['"Lilita One"', 'cursive', 'sans-serif'],
+            flow: ['"Kalam"', 'cursive', 'sans-serif'],
+            sans: ['"Outfit"', 'system-ui', 'sans-serif']
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Hoja de estilos personalizada -->
+  <link rel="stylesheet" href="styles/style.css">
+</head>
+<body class="bg-[#FFF5E4] text-[#101A30] font-sans selection:bg-[#F4510B] selection:text-white relative min-h-screen">
+
+  <!-- =======================================================================
+       A. NAVBAR NAVEGACIÓN
+       ======================================================================= -->
+  <header id="main-navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 py-3 sm:py-5">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <nav class="flex items-center justify-between transition-all duration-300 bg-white/85 md:bg-transparent backdrop-blur-md md:backdrop-blur-none border border-[#F0C49B]/50 md:border-transparent rounded-full px-4 sm:px-6 md:px-0 py-2 md:py-0 shadow-sm md:shadow-none" id="nav-inner">
+        
+        <!-- Logo y Enlaces Alineados a la Izquierda en Zona Crema (Fiel a la Referencia) -->
+        <div class="flex items-center gap-6 lg:gap-10">
+          <!-- Logo Cabecera -->
+          <a id="nav-logo" href="#inicio" class="flex items-center gap-2 group transition-all duration-300 active:scale-95 flex-shrink-0" aria-label="Ir al inicio de Papá Toy">
+            <img src="images/Logo sin fondo.png" alt="Papá Toy Logo" class="h-10 sm:h-14 md:h-16 w-auto object-contain drop-shadow-sm transition-transform duration-300 group-hover:scale-105">
+          </a>
+
+          <!-- Enlaces Desktop Fieles a la Referencia -->
+          <div class="hidden md:flex items-center gap-5 lg:gap-8">
+            <a href="#inicio" class="nav-link text-sm lg:text-base font-bold text-[#101A30] hover:text-[#F4510B] relative py-1 transition-colors border-b-2 border-[#F4510B]">Inicio</a>
+            <a href="#menu" class="nav-link text-sm lg:text-base font-semibold text-[#101A30] hover:text-[#F4510B] py-1 transition-colors">Menú</a>
+            <a href="#nosotros" class="nav-link text-sm lg:text-base font-semibold text-[#101A30] hover:text-[#F4510B] py-1 transition-colors">Nosotros</a>
+            <a href="#reseñas" class="nav-link text-sm lg:text-base font-semibold text-[#101A30] hover:text-[#F4510B] py-1 transition-colors">Reseñas</a>
+            <a href="#contacto" class="nav-link text-sm lg:text-base font-semibold text-[#101A30] hover:text-[#F4510B] py-1 transition-colors">Contacto</a>
+          </div>
+        </div>
+
+        <!-- Botón CTA y Menú Móvil -->
+        <div class="flex items-center gap-3">
+          <!-- CTA WhatsApp Desktop -->
+          <button onclick="window.openOrderModal()" class="btn-tactile btn-orange-glow bg-[#F4510B] hover:bg-[#DC3E00] text-white text-sm sm:text-base font-bold px-5 sm:px-6 py-2.5 sm:py-3 rounded-full flex items-center gap-2 shadow-lg">
+            <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24">
+              <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.007c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86.174.086.275.073.376-.044.101-.116.433-.506.549-.68.116-.173.231-.145.39-.086s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824zm-3.423-14.416c-6.627 0-12 5.373-12 12 0 2.159.57 4.184 1.564 5.938l-1.564 5.822 5.955-1.561c1.716.94 3.676 1.477 5.767 1.477 6.627 0 12-5.373 12-12s-5.373-12-12-12z"/>
+            </svg>
+            <span class="hidden sm:inline">Haz tu pedido</span>
+            <span class="sm:hidden">Pedir</span>
+          </button>
+
+          <!-- Botón Hamburguesa Móvil -->
+          <button id="mobile-menu-btn" class="md:hidden p-2 rounded-full text-[#101A30] hover:bg-[#FEEBD0] transition-colors focus:outline-none" aria-label="Abrir menú de navegación">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M4 6h16M4 12h16m-7 6h7"/>
+            </svg>
+          </button>
+        </div>
+      </nav>
+    </div>
+
+    <!-- Menú Desplegable Móvil -->
+    <div id="mobile-menu" class="hidden md:hidden max-w-7xl mx-auto px-4 mt-2">
+      <div class="bg-white/95 backdrop-blur-xl border border-[#F0C49B]/70 rounded-3xl p-5 shadow-xl flex flex-col gap-3">
+        <a href="#inicio" class="mobile-link text-base font-bold text-[#101A30] hover:text-[#F4510B] py-2 px-3 rounded-xl hover:bg-[#FEEBD0]/50 transition-colors">Inicio</a>
+        <a href="#menu" class="mobile-link text-base font-bold text-[#101A30] hover:text-[#F4510B] py-2 px-3 rounded-xl hover:bg-[#FEEBD0]/50 transition-colors">Menú</a>
+        <a href="#nosotros" class="mobile-link text-base font-bold text-[#101A30] hover:text-[#F4510B] py-2 px-3 rounded-xl hover:bg-[#FEEBD0]/50 transition-colors">Nosotros</a>
+        <a href="#reseñas" class="mobile-link text-base font-bold text-[#101A30] hover:text-[#F4510B] py-2 px-3 rounded-xl hover:bg-[#FEEBD0]/50 transition-colors">Reseñas</a>
+        <a href="#contacto" class="mobile-link text-base font-bold text-[#101A30] hover:text-[#F4510B] py-2 px-3 rounded-xl hover:bg-[#FEEBD0]/50 transition-colors">Contacto</a>
+        <div class="pt-2 border-t border-[#F0C49B]/40">
+          <button onclick="window.openOrderModal(); toggleMobileMenu();" class="btn-tactile w-full bg-[#F4510B] text-white font-bold py-3 rounded-2xl flex items-center justify-center gap-2 shadow-md">
+            <span>Haz tu pedido por WhatsApp</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- =======================================================================
+       B. HERO SECTION (IMPLEMENTADO EN CÓDIGO)
+       ======================================================================= -->
+  <section id="inicio" class="relative w-full min-h-screen flex flex-col justify-between overflow-hidden bg-[#FFF5E4] pt-20 sm:pt-24 pb-2 sm:pb-3">
+    
+    <!-- Fondo con Manchas y Doodles Oficial (Fondo con manchas.webp) -->
+    <div class="absolute inset-0 z-0 pointer-events-none select-none">
+      <img src="images/Fondo con manchas.webp" alt="Fondo Gráfico Papá Toy con manchas, estrellas y destellos" class="w-full h-full object-cover object-center lg:object-right-top">
+    </div>
+
+    <!-- Contenido Principal: Tipografía Editorial y Mascota con Papas -->
+    <div class="relative z-10 max-w-[1600px] w-full mx-auto px-4 sm:px-6 lg:px-8 flex-1 flex items-center py-4 lg:py-6">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-4 items-center w-full">
+        
+        <!-- Columna Izquierda: Titulares de Marca con Rotación Dinámica y Alineación Centrada -->
+        <div class="lg:col-span-5 xl:col-span-5 flex flex-col items-center text-center justify-center z-10">
+          
+          <!-- Bloque de Título Principal con Rotación de -6.5deg -->
+          <div class="inline-flex flex-col items-center mb-6 sm:mb-8" style="transform: rotate(-6.5deg); transform-origin: center center;">
+            
+            <!-- Título "PAPAS PREPARADAS" (Grande, Compacto, con Colores Oficiales) -->
+            <h1 class="font-display text-6xl sm:text-7xl md:text-8xl lg:text-[6.5rem] xl:text-[7.5rem] 2xl:text-[8.5rem] leading-[0.88] tracking-tight text-center relative select-none">
+              
+              <!-- 3 rayitas naranjas pegadas a la izquierda de PAPAS -->
+              <span class="absolute -left-8 sm:-left-11 md:-left-14 top-2 sm:top-3 md:top-4 text-[#E64515] select-none pointer-events-none animate-pulse-subtle">
+                <svg class="w-7 h-7 sm:w-9 sm:h-9 md:w-11 md:h-11" viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="3.8" stroke-linecap="round">
+                  <line x1="6" y1="22" x2="24" y2="8" />
+                  <line x1="2" y1="13" x2="20" y2="5" />
+                  <line x1="10" y1="28" x2="28" y2="19" />
+                </svg>
+              </span>
+
+              <!-- PAPAS en Azul Marino Oscuro #121E36 -->
+              <span class="block text-[#121E36] drop-shadow-[0_4px_16px_rgba(18,30,54,0.12)]">
+                PAPAS
+              </span>
+
+              <!-- PREPARADAS en Naranja Rojizo Intenso #E64515 -->
+              <span class="block text-[#E64515] drop-shadow-[0_4px_20px_rgba(230,69,21,0.22)]">
+                PREPARADAS
+              </span>
+            </h1>
+
+            <!-- Subtítulo "con todo el flow" en Azul Marino Oscuro #121E36 -->
+            <div class="relative inline-flex flex-col items-center mt-2 sm:mt-3">
+              <div class="inline-flex items-center gap-1 sm:gap-2">
+                <span class="font-flow font-bold text-3xl sm:text-4xl md:text-5xl lg:text-[3.5rem] xl:text-[4rem] text-[#121E36] tracking-wide">
+                  con todo el flow
+                </span>
+
+                <!-- 2 rayitas a la derecha de flow -->
+                <span class="text-[#E64515] select-none pointer-events-none animate-pulse-subtle">
+                  <svg class="w-6 h-5 sm:w-8 sm:h-7 md:w-9 md:h-8" viewBox="0 0 30 20" fill="none" stroke="currentColor" stroke-width="3.8" stroke-linecap="round">
+                    <line x1="4" y1="5" x2="24" y2="9" />
+                    <line x1="6" y1="13" x2="26" y2="15" />
+                  </svg>
+                </span>
+              </div>
+
+              <!-- Subrayado curvo naranja más grueso debajo de "el flow" -->
+              <div class="w-44 sm:w-56 md:w-72 lg:w-80 h-3 sm:h-4 text-[#E64515] select-none pointer-events-none self-end -mr-2 sm:-mr-4 -mt-1 sm:-mt-2">
+                <svg viewBox="0 0 200 16" fill="none" class="w-full h-full">
+                  <path d="M6,10 C60,2 140,2 194,11" stroke="currentColor" stroke-width="7" stroke-linecap="round"/>
+                </svg>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- Texto Descriptivo del Antojo (Centrado) -->
+          <p class="text-base sm:text-lg md:text-xl text-[#22160E] font-medium leading-relaxed max-w-md mx-auto mb-6 sm:mb-8 text-center">
+            El antojo perfecto,<br>con el sabor único de Papá Toy.
+          </p>
+
+          <!-- Botón CTA Principal "Haz tu pedido" (Centrado) -->
+          <div class="flex items-center justify-center">
+            <button onclick="window.openOrderModal()" class="btn-tactile btn-orange-glow inline-flex items-center gap-3 bg-[#F4510B] hover:bg-[#DC3E00] text-white text-base sm:text-lg font-extrabold px-8 sm:px-10 py-3.5 sm:py-4 rounded-full shadow-2xl transition-all">
+              <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24">
+                <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.007c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86.174.086.275.073.376-.044.101-.116.433-.506.549-.68.116-.173.231-.145.39-.086s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824zm-3.423-14.416c-6.627 0-12 5.373-12 12 0 2.159.57 4.184 1.564 5.938l-1.564 5.822 5.955-1.561c1.716.94 3.676 1.477 5.767 1.477 6.627 0 12-5.373 12-12s-5.373-12-12-12z"/>
+              </svg>
+              <span>Haz tu pedido</span>
+            </button>
+          </div>
+
+        </div>
+
+        <!-- Columna Derecha: Mascota y Tazón de Papas (50%-55% ancho, gorra arriba y plato apoyado abajo) -->
+        <div class="lg:col-span-7 xl:col-span-7 flex justify-center lg:justify-end items-end relative z-10 w-full">
+          <div class="relative w-full max-w-lg sm:max-w-xl lg:max-w-none lg:w-[110%] xl:w-[116%] -mb-2 sm:-mb-4 lg:-mb-6 group cursor-pointer">
+            <img src="images/Para hero.png" alt="Mascota Papá Toy con tazón gigante de papas preparadas con queso derretido y tocino" class="w-full h-auto max-h-[72vh] xl:max-h-[80vh] object-contain object-bottom filter drop-shadow-[0_20px_50px_rgba(16,26,48,0.28)] transform transition-transform duration-300 ease-out hover:scale-105">
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- C. BARRA DE BENEFICIOS (BANNER AZUL MARINO ANCHO Y CON FORMA ORGÁNICA) -->
+    <div class="relative z-20 w-[95%] sm:w-[96%] max-w-[1600px] mx-auto pb-2 sm:pb-3">
+      
+      <!-- Contenedor con borde superior orgánico y curvado -->
+      <div class="relative bg-[#101A30] text-white shadow-2xl border border-white/10 px-5 sm:px-8 lg:px-12 py-5 sm:py-6 lg:py-7 flex items-center justify-between" style="border-radius: 46px 40px 28px 28px;">
+        
+        <!-- Onda orgánica sutil en el borde superior -->
+        <div class="absolute inset-x-0 -top-2.5 sm:-top-3 h-3 sm:h-3.5 pointer-events-none select-none overflow-hidden">
+          <svg viewBox="0 0 1440 24" fill="none" class="w-full h-full" preserveAspectRatio="none">
+            <path d="M0,24 C240,4 480,20 720,8 C960,-2 1200,18 1440,10 L1440,24 L0,24 Z" fill="#101A30"/>
+          </svg>
+        </div>
+
+        <h2 class="sr-only">Nuestros Beneficios</h2>
+
+        <!-- Doodles decorativos izquierda (destellos agrandados) -->
+        <div class="hidden xl:flex items-center text-[#F4510B] select-none pointer-events-none pl-1">
+          <svg class="w-9 h-7 sm:w-11 sm:h-9" viewBox="0 0 32 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round">
+            <line x1="3" y1="18" x2="18" y2="8"/>
+            <line x1="8" y1="22" x2="23" y2="12"/>
+            <line x1="2" y1="12" x2="15" y2="3"/>
+          </svg>
+        </div>
+
+        <!-- 4 Beneficios en Grid con Íconos y Texto Agrandados -->
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 w-full text-center divide-y md:divide-y-0 lg:divide-x divide-white/20">
+          
+          <!-- Beneficio 1: Ingredientes de Calidad -->
+          <div class="flex items-center justify-center gap-3 sm:gap-4 px-3 sm:px-4 pt-2 md:pt-0">
+            <svg class="w-8 h-8 sm:w-10 sm:h-10 text-[#F4510B] flex-shrink-0" viewBox="0 0 32 32" fill="none">
+              <path d="M7 13L9.5 29H22.5L25 13H7Z" fill="#F4510B"/>
+              <path d="M10 3V13M14 1V13M18 4V13M22 2V13" stroke="#FFAA00" stroke-width="3" stroke-linecap="round"/>
+            </svg>
+            <span class="text-sm sm:text-base lg:text-lg font-bold tracking-wide text-white">Ingredientes de calidad</span>
+          </div>
+
+          <!-- Beneficio 2: Sabor Único -->
+          <div class="flex items-center justify-center gap-3 sm:gap-4 px-3 sm:px-4 pt-2 md:pt-0">
+            <svg class="w-7 h-7 sm:w-9 sm:h-9 text-[#FFAA00] flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+            </svg>
+            <span class="text-sm sm:text-base lg:text-lg font-bold tracking-wide text-white">Sabor único</span>
+          </div>
+
+          <!-- Beneficio 3: Hecho con Pasión -->
+          <div class="flex items-center justify-center gap-3 sm:gap-4 px-3 sm:px-4 pt-2 md:pt-0">
+            <svg class="w-7 h-7 sm:w-9 sm:h-9 text-[#F4510B] flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10"/>
+              <path d="M8 14s1.5 2.5 4 2.5 4-2.5 4-2.5"/>
+              <line x1="9" y1="9" x2="9.01" y2="9"/>
+              <line x1="15" y1="9" x2="15.01" y2="9"/>
+            </svg>
+            <span class="text-sm sm:text-base lg:text-lg font-bold tracking-wide text-white">Hecho con pasión</span>
+          </div>
+
+          <!-- Beneficio 4: Servicio Rápido -->
+          <div class="flex items-center justify-center gap-3 sm:gap-4 px-3 sm:px-4 pt-2 md:pt-0">
+            <svg class="w-7 h-7 sm:w-9 sm:h-9 text-[#FFAA00] flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
+            </svg>
+            <span class="text-sm sm:text-base lg:text-lg font-bold tracking-wide text-white">Servicio rápido</span>
+          </div>
+
+        </div>
+
+        <!-- Doodles decorativos derecha (destellos agrandados) -->
+        <div class="hidden xl:flex items-center text-[#F4510B] select-none pointer-events-none pr-1">
+          <svg class="w-9 h-7 sm:w-11 sm:h-9" viewBox="0 0 32 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round">
+            <line x1="29" y1="18" x2="14" y2="8"/>
+            <line x1="24" y1="22" x2="9" y2="12"/>
+            <line x1="30" y1="12" x2="17" y2="3"/>
+          </svg>
+        </div>
+
+      </div>
+    </div>
+
+  </section>
+
+  <!-- =======================================================================
+       D. SECCIÓN DEL MENÚ
+       ======================================================================= -->
+  <section id="menu" class="py-20 sm:py-28 relative">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <!-- Encabezado de Sección -->
+      <div class="text-center max-w-2xl mx-auto mb-12 sm:mb-16">
+        <div class="inline-flex items-center justify-center gap-3 mb-2">
+          <!-- Doodle Lines Izquierda -->
+          <svg class="w-8 h-6 text-[#F4510B]" viewBox="0 0 40 20" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round">
+            <line x1="5" y1="15" x2="35" y2="5" />
+            <line x1="12" y1="18" x2="38" y2="12" />
+          </svg>
+          <h2 class="font-display text-4xl sm:text-5xl md:text-6xl text-[#101A30] tracking-tight">
+            Nuestro Menú
+          </h2>
+          <!-- Doodle Lines Derecha -->
+          <svg class="w-8 h-6 text-[#F4510B]" viewBox="0 0 40 20" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round">
+            <line x1="35" y1="15" x2="5" y2="5" />
+            <line x1="28" y1="18" x2="2" y2="12" />
+          </svg>
+        </div>
+        <p class="text-[#22160E] text-base sm:text-lg font-medium">
+          Preparadas al momento con ingredientes premium, queso caliente y el toque inigualable de Papá Toy.
+        </p>
+
+        <!-- Filtros Rápidos de Menú -->
+        <div class="flex items-center justify-center gap-2 mt-6 flex-wrap" id="menu-filters">
+          <button data-filter="all" class="menu-filter-btn px-4 py-1.5 rounded-full text-sm font-bold bg-[#F4510B] text-white shadow-sm transition-all duration-150">
+            Todas
+          </button>
+          <button data-filter="clasicas" class="menu-filter-btn px-4 py-1.5 rounded-full text-sm font-bold bg-[#FEEBD0] text-[#101A30] hover:bg-[#F8D4B0] transition-all duration-150">
+            Clásicas
+          </button>
+          <button data-filter="especiales" class="menu-filter-btn px-4 py-1.5 rounded-full text-sm font-bold bg-[#FEEBD0] text-[#101A30] hover:bg-[#F8D4B0] transition-all duration-150">
+            Especialidades
+          </button>
+        </div>
+      </div>
+
+      <!-- Grid de 4 Productos Principales (Fiel a la Referencia) -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8" id="menu-grid">
+        
+        <!-- Tarjeta 1: Papas Clásicas -->
+        <div class="card-tactile bg-[#FBDEBE] border-2 border-[#F0C49B] rounded-3xl p-4 sm:p-5 flex flex-col justify-between shadow-card group" data-category="clasicas">
+          <div>
+            <!-- Placeholder Imagen Seleccionable al Gusto -->
+            <div class="mb-4 aspect-[4/3] rounded-2xl bg-[#FFF5E4] flex flex-col items-center justify-center p-4 text-center transition-all duration-200">
+              <span class="text-3xl mb-2 select-none" aria-hidden="true">🍟</span>
+              <p class="text-xs sm:text-sm font-bold text-[#101A30] tracking-wide leading-snug">
+                Imagen seleccionable al gusto
+              </p>
+            </div>
+            <!-- Info Producto -->
+            <div class="flex items-baseline justify-between gap-2 mb-1">
+              <h3 class="font-display text-xl sm:text-2xl text-[#101A30] tracking-tight">Papas Clásicas</h3>
+              <span class="font-display text-lg text-[#F4510B] font-bold">$65</span>
+            </div>
+            <p class="text-sm text-[#22160E] font-medium leading-snug mb-4">
+              El clásico que nunca falla. Doraditas, sazonadas a la perfección con sal fina, queso cheddar y aderezo especial.
+            </p>
+          </div>
+          <!-- CTA Personalizar -->
+          <button onclick="window.openCustomizer('Papas Clásicas', 65, '', 'El clásico que nunca falla')" class="btn-tactile w-full bg-[#101A30] hover:bg-[#F4510B] text-white text-sm font-bold py-2.5 rounded-xl flex items-center justify-center gap-2 transition-colors">
+            <span>Pedir Ahora</span>
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 4v16m8-8H4"/>
+            </svg>
+          </button>
+        </div>
+
+        <!-- Tarjeta 2: Papas con Salchicha -->
+        <div class="card-tactile bg-[#FBDEBE] border-2 border-[#F0C49B] rounded-3xl p-4 sm:p-5 flex flex-col justify-between shadow-card group" data-category="especiales">
+          <div>
+            <!-- Placeholder Imagen Seleccionable al Gusto -->
+            <div class="mb-4 aspect-[4/3] rounded-2xl bg-[#FFF5E4] flex flex-col items-center justify-center p-4 text-center transition-all duration-200">
+              <span class="text-3xl mb-2 select-none" aria-hidden="true">🍟</span>
+              <p class="text-xs sm:text-sm font-bold text-[#101A30] tracking-wide leading-snug">
+                Imagen seleccionable al gusto
+              </p>
+            </div>
+            <div class="flex items-baseline justify-between gap-2 mb-1">
+              <h3 class="font-display text-xl sm:text-2xl text-[#101A30] tracking-tight">Papas con Salchicha</h3>
+              <span class="font-display text-lg text-[#F4510B] font-bold">$80</span>
+            </div>
+            <p class="text-sm text-[#22160E] font-medium leading-snug mb-4">
+              Más sabor, más flow. Trozos de salchicha asada a la plancha, cebollita crujiente y toque ahumado.
+            </p>
+          </div>
+          <button onclick="window.openCustomizer('Papas con Salchicha', 80, '', 'Más sabor, más flow')" class="btn-tactile w-full bg-[#101A30] hover:bg-[#F4510B] text-white text-sm font-bold py-2.5 rounded-xl flex items-center justify-center gap-2 transition-colors">
+            <span>Pedir Ahora</span>
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 4v16m8-8H4"/>
+            </svg>
+          </button>
+        </div>
+
+        <!-- Tarjeta 3: Papas con Cheetos -->
+        <div class="card-tactile bg-[#FBDEBE] border-2 border-[#F0C49B] rounded-3xl p-4 sm:p-5 flex flex-col justify-between shadow-card group" data-category="especiales">
+          <div>
+            <!-- Placeholder Imagen Seleccionable al Gusto -->
+            <div class="mb-4 aspect-[4/3] rounded-2xl bg-[#FFF5E4] flex flex-col items-center justify-center p-4 text-center transition-all duration-200">
+              <span class="text-3xl mb-2 select-none" aria-hidden="true">🍟</span>
+              <p class="text-xs sm:text-sm font-bold text-[#101A30] tracking-wide leading-snug">
+                Imagen seleccionable al gusto
+              </p>
+            </div>
+            <div class="flex items-baseline justify-between gap-2 mb-1">
+              <h3 class="font-display text-xl sm:text-2xl text-[#101A30] tracking-tight">Papas con Cheetos</h3>
+              <span class="font-display text-lg text-[#F4510B] font-bold">$85</span>
+            </div>
+            <p class="text-sm text-[#22160E] font-medium leading-snug mb-4">
+              Crujientes y deliciosas. Capa generosa de queso amarillo líquido y lluvia de Cheetos Flamin' Hot molidos al momento.
+            </p>
+          </div>
+          <button onclick="window.openCustomizer('Papas con Cheetos', 85, '', 'Crujientes y deliciosas')" class="btn-tactile w-full bg-[#101A30] hover:bg-[#F4510B] text-white text-sm font-bold py-2.5 rounded-xl flex items-center justify-center gap-2 transition-colors">
+            <span>Pedir Ahora</span>
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 4v16m8-8H4"/>
+            </svg>
+          </button>
+        </div>
+
+        <!-- Tarjeta 4: Papas Especiales -->
+        <div class="card-tactile bg-[#FBDEBE] border-2 border-[#F0C49B] rounded-3xl p-4 sm:p-5 flex flex-col justify-between shadow-card group" data-category="especiales">
+          <div>
+            <!-- Placeholder Imagen Seleccionable al Gusto -->
+            <div class="mb-4 aspect-[4/3] rounded-2xl bg-[#FFF5E4] flex flex-col items-center justify-center p-4 text-center transition-all duration-200">
+              <span class="text-3xl mb-2 select-none" aria-hidden="true">🍟</span>
+              <p class="text-xs sm:text-sm font-bold text-[#101A30] tracking-wide leading-snug">
+                Imagen seleccionable al gusto
+              </p>
+            </div>
+            <div class="flex items-baseline justify-between gap-2 mb-1">
+              <h3 class="font-display text-xl sm:text-2xl text-[#101A30] tracking-tight">Papas Especiales</h3>
+              <span class="font-display text-lg text-[#F4510B] font-bold">$95</span>
+            </div>
+            <p class="text-sm text-[#22160E] font-medium leading-snug mb-4">
+              Para los más atrevidos. La combinación legendaria: tocino ahumado, salchicha, queso doble y salsas secretas.
+            </p>
+          </div>
+          <button onclick="window.openCustomizer('Papas Especiales', 95, '', 'Para los más atrevidos')" class="btn-tactile w-full bg-[#101A30] hover:bg-[#F4510B] text-white text-sm font-bold py-2.5 rounded-xl flex items-center justify-center gap-2 transition-colors">
+            <span>Pedir Ahora</span>
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 4v16m8-8H4"/>
+            </svg>
+          </button>
+        </div>
+
+      </div>
+
+      <!-- Banner de Personalización Completa -->
+      <div class="mt-12 bg-[#FEEBD0] border-2 border-dashed border-[#F0C49B] rounded-3xl p-6 sm:p-8 flex flex-col md:flex-row items-center justify-between gap-6 shadow-sm">
+        <div class="flex items-center gap-4">
+          <span class="text-4xl flex-shrink-0 animate-bounce">✨</span>
+          <div>
+            <h3 class="font-display text-xl sm:text-2xl text-[#101A30]">¿Quieres armar tus papas a tu gusto?</h3>
+            <p class="text-[#22160E] text-sm sm:text-base font-medium">Elige tu tamaño, agrega doble queso, jalapeños, salsas secretas y toppings extra.</p>
+          </div>
+        </div>
+        <button onclick="window.openCustomizer('Papas Personalizadas', 65, '', 'Personaliza cada ingrediente a tu antojo')" class="btn-tactile btn-orange-glow bg-[#F4510B] hover:bg-[#DC3E00] text-white font-bold px-6 py-3 rounded-full text-sm sm:text-base whitespace-nowrap shadow-md">
+          Armar mi antojo
+        </button>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- =======================================================================
+       E. SECCIÓN "¿QUIÉNES SOMOS?" (FONDO AZUL MARINO)
+       ======================================================================= -->
+  <section id="nosotros" class="relative bg-[#101A30] text-white">
+    <!-- Onda Superior Orgánica -->
+    <div class="w-full overflow-hidden leading-none -mt-1">
+      <svg viewBox="0 0 1440 60" fill="none" class="w-full h-8 sm:h-14 block" preserveAspectRatio="none">
+        <path d="M0,35 C320,10 640,55 960,20 C1160,0 1320,45 1440,30 L1440,60 L0,60 Z" fill="#101A30"/>
+      </svg>
+    </div>
+
+    <!-- Marca de Agua Mascota Sutil de Fondo -->
+    <div class="absolute -right-10 -bottom-10 opacity-5 pointer-events-none select-none hidden lg:block">
+      <img src="assets/mascot/cta-mascot-watermark.png" alt="Mascota Fondo" class="w-96 h-auto">
+    </div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24 relative z-10">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
+        
+        <!-- Mascota con Uniforme y Cajita de Papas -->
+        <div class="lg:col-span-4 flex justify-center order-2 lg:order-1">
+          <div class="relative group">
+            <img src="images/Mascota con papas en la mano.png" alt="Mascota Papá Toy dando pulgar arriba con cajita de papas preparadas" class="relative z-10 w-72 sm:w-88 lg:w-full max-w-md h-auto object-contain transform group-hover:scale-105 transition-transform duration-300 drop-shadow-2xl">
+          </div>
+        </div>
+
+        <!-- Narrativa de Marca Central -->
+        <div class="lg:col-span-5 text-center lg:text-left order-1 lg:order-2">
+          <!-- Título en Tipografía Flow -->
+          <h2 class="font-flow font-bold text-4xl sm:text-5xl lg:text-6xl text-white mb-6 tracking-tight">
+            ¿Quiénes somos?
+          </h2>
+
+          <div class="space-y-4 text-base sm:text-lg text-gray-200 font-medium leading-relaxed">
+            <p>
+              En <strong class="text-[#F4510B] font-bold">Papá Toy</strong> creemos que unas papas preparadas pueden hacer tu día mucho mejor.
+            </p>
+            <p>
+              Somos un negocio apasionado por el buen sabor, la calidad y el buen ambiente. Desde nuestra cocina callejera servimos porciones abundantes hechas con dedicación y el auténtico flow del barrio.
+            </p>
+            <p class="font-display text-2xl sm:text-3xl text-[#F4510B] pt-2 tracking-wide">
+              ¡Porque aquí el antojo se cumple!
+            </p>
+          </div>
+
+          <!-- Puntos Clave de Marca -->
+          <div class="grid grid-cols-2 gap-3 mt-8">
+            <div class="bg-white/5 border border-white/10 rounded-2xl p-3 flex items-center gap-2.5">
+              <span class="text-xl">🥔</span>
+              <span class="text-xs sm:text-sm font-semibold text-gray-200">Papas 100% naturales</span>
+            </div>
+            <div class="bg-white/5 border border-white/10 rounded-2xl p-3 flex items-center gap-2.5">
+              <span class="text-xl">🔥</span>
+              <span class="text-xs sm:text-sm font-semibold text-gray-200">Salsas de receta secreta</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Logo Gigante con Corona Doodle -->
+        <div class="lg:col-span-3 flex flex-col items-center justify-center order-3 text-center">
+          <!-- Corona Doodle Flotante -->
+          <img src="assets/crown.png" alt="Corona Papá Toy" class="w-16 sm:w-20 h-auto mb-2 animate-float">
+          <!-- Logo Papá Toy Oficial Sin Fondo -->
+          <img src="images/Logo sin fondo.png" alt="Logo Papá Toy" class="w-52 sm:w-64 h-auto object-contain filter drop-shadow-[0_4px_20px_rgba(255,255,255,0.12)]">
+          <p class="text-xs text-slate-200 mt-3 font-semibold uppercase tracking-widest">El sabor que manda</p>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Onda Inferior Orgánica -->
+    <div class="w-full overflow-hidden leading-none -mb-1">
+      <svg viewBox="0 0 1440 60" fill="none" class="w-full h-8 sm:h-14 block" preserveAspectRatio="none">
+        <path d="M0,0 L1440,0 L1440,20 C1280,50 1040,10 720,40 C440,15 200,45 0,25 Z" fill="#101A30"/>
+      </svg>
+    </div>
+  </section>
+
+  <!-- =======================================================================
+       F. RESEÑAS / TESTIMONIOS
+       ======================================================================= -->
+  <section id="reseñas" class="py-20 sm:py-28 relative">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <!-- Encabezado de Sección -->
+      <div class="text-center max-w-2xl mx-auto mb-12 sm:mb-16">
+        <div class="inline-flex items-center justify-center gap-3 mb-2">
+          <svg class="w-8 h-6 text-[#F4510B]" viewBox="0 0 40 20" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round">
+            <line x1="5" y1="15" x2="35" y2="5" />
+            <line x1="12" y1="18" x2="38" y2="12" />
+          </svg>
+          <h2 class="font-display text-3xl sm:text-4xl md:text-5xl text-[#101A30] tracking-tight">
+            Lo que dicen nuestros clientes
+          </h2>
+          <svg class="w-8 h-6 text-[#F4510B]" viewBox="0 0 40 20" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round">
+            <line x1="35" y1="15" x2="5" y2="5" />
+            <line x1="28" y1="18" x2="2" y2="12" />
+          </svg>
+        </div>
+        <p class="text-[#22160E] text-base sm:text-lg font-medium">
+          Experiencias reales de quienes disfrutan de las mejores papas de la ciudad.
+        </p>
+      </div>
+
+      <!-- Grid de 3 Tarjetas de Reseña (Fiel a la Referencia) -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8">
+        
+        <!-- Reseña 1: Ana Cristina -->
+        <div class="card-tactile bg-white border border-[#F0C49B]/70 rounded-3xl p-6 shadow-sm flex flex-col justify-between">
+          <div>
+            <div class="flex items-center gap-3 mb-4">
+              <img src="images/Perfil/blank-profile-picture-973460_1280.webp" alt="Ana Cristina" class="w-12 h-12 rounded-full object-cover border-2 border-[#F4510B]/30 shadow-sm">
+              <div>
+                <div class="flex text-[#FFAA00] text-sm">★★★★★</div>
+                <h3 class="font-bold text-[#101A30] text-sm">Ana Cristina</h3>
+              </div>
+            </div>
+            <p class="text-[#22160E] text-sm sm:text-base italic font-medium leading-relaxed">
+              "Las mejores papas de la ciudad, siempre vuelvo por más 🍟✨ El queso es súper cremoso y la porción es bien llenadora."
+            </p>
+          </div>
+          <div class="mt-4 pt-3 border-t border-gray-100 flex items-center justify-between text-xs text-gray-700">
+            <span>Cliente Frecuente</span>
+            <span class="text-[#F4510B] font-bold">Verificado</span>
+          </div>
+        </div>
+
+        <!-- Reseña 2: Luis Arturo -->
+        <div class="card-tactile bg-white border border-[#F0C49B]/70 rounded-3xl p-6 shadow-sm flex flex-col justify-between">
+          <div>
+            <div class="flex items-center gap-3 mb-4">
+              <img src="images/Perfil/blank-profile-picture-973460_1280.webp" alt="Luis Arturo" class="w-12 h-12 rounded-full object-cover border-2 border-[#F4510B]/30 shadow-sm">
+              <div>
+                <div class="flex text-[#FFAA00] text-sm">★★★★★</div>
+                <h3 class="font-bold text-[#101A30] text-sm">Luis Arturo</h3>
+              </div>
+            </div>
+            <p class="text-[#22160E] text-sm sm:text-base italic font-medium leading-relaxed">
+              "Todo delicioso, excelente servicio. Las papas con Cheetos Flamin' Hot y salchicha asada son de otro planeta."
+            </p>
+          </div>
+          <div class="mt-4 pt-3 border-t border-gray-100 flex items-center justify-between text-xs text-gray-700">
+            <span>Pedido por WhatsApp</span>
+            <span class="text-[#F4510B] font-bold">Verificado</span>
+          </div>
+        </div>
+
+        <!-- Reseña 3: Emily Salas -->
+        <div class="card-tactile bg-white border border-[#F0C49B]/70 rounded-3xl p-6 shadow-sm flex flex-col justify-between">
+          <div>
+            <div class="flex items-center gap-3 mb-4">
+              <img src="images/Perfil/blank-profile-picture-973460_1280.webp" alt="Emily Salas" class="w-12 h-12 rounded-full object-cover border-2 border-[#F4510B]/30 shadow-sm">
+              <div>
+                <div class="flex text-[#FFAA00] text-sm">★★★★★</div>
+                <h3 class="font-bold text-[#101A30] text-sm">Emily Salas</h3>
+              </div>
+            </div>
+            <p class="text-[#22160E] text-sm sm:text-base italic font-medium leading-relaxed">
+              "El sabor está increíble, 100% recomendadas. Llegaron súper calientes, bien crujientes y la atención fue de 10."
+            </p>
+          </div>
+          <div class="mt-4 pt-3 border-t border-gray-100 flex items-center justify-between text-xs text-gray-700">
+            <span>Para Llevar</span>
+            <span class="text-[#F4510B] font-bold">Verificado</span>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Barra de Calificación Global Google -->
+      <div class="mt-10 max-w-md mx-auto bg-[#FEEBD0] border border-[#F0C49B] rounded-2xl py-3 px-6 flex items-center justify-center gap-3 text-sm text-[#101A30] font-semibold shadow-sm">
+        <svg class="w-5 h-5 text-[#4285F4]" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
+          <path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
+          <path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.06H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.94l2.85-2.22.81-.63z"/>
+          <path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.52 6.16-4.52z"/>
+        </svg>
+        <span>4.9 / 5.0 en Google Reviews · Calificación Excelente</span>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- =======================================================================
+       G. SECCIÓN DE UBICACIÓN & GOOGLE MAPS INTERACTIVO (CONTRASTE NAVY TASTE-SKILL)
+       ======================================================================= -->
+  <section id="contacto" class="relative bg-[#101A30] text-white">
+    <!-- Onda Superior Orgánica desde Reseñas Crema -->
+    <div class="w-full overflow-hidden leading-none -mt-1">
+      <svg viewBox="0 0 1440 60" fill="none" class="w-full h-8 sm:h-14 block" preserveAspectRatio="none">
+        <path d="M0,35 C320,10 640,55 960,20 C1160,0 1320,45 1440,30 L1440,60 L0,60 Z" fill="#101A30"/>
+      </svg>
+    </div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24 relative z-10">
+      
+      <!-- Encabezado de Sección con Doodles -->
+      <div class="text-center max-w-2xl mx-auto mb-12 sm:mb-16">
+        <div class="inline-flex items-center justify-center gap-3 mb-2">
+          <svg class="w-8 h-6 text-[#F4510B]" viewBox="0 0 40 20" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round">
+            <line x1="5" y1="15" x2="35" y2="5" />
+            <line x1="12" y1="18" x2="38" y2="12" />
+          </svg>
+          <h2 class="font-display text-4xl sm:text-5xl md:text-6xl text-white tracking-tight">
+            Visítanos
+          </h2>
+          <svg class="w-8 h-6 text-[#F4510B]" viewBox="0 0 40 20" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round">
+            <line x1="35" y1="15" x2="5" y2="5" />
+            <line x1="28" y1="18" x2="2" y2="12" />
+          </svg>
+        </div>
+        <p class="text-slate-300 text-base sm:text-lg font-medium">
+          El sabor que manda, preparado al momento en Ciudad Nezahualcóyotl con todo el flow.
+        </p>
+      </div>
+
+      <!-- Grid Principal con Información y Mapa Interactivo -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+        
+        <!-- Columna Información y Horarios Oficiales -->
+        <div class="lg:col-span-5 flex flex-col justify-between space-y-6">
+          <div>
+            <span class="inline-block px-3.5 py-1 rounded-full text-xs font-bold bg-[#F4510B]/20 text-[#F4510B] border border-[#F4510B]/30 uppercase tracking-wider mb-4">
+              📍 Ubicación Oficial
+            </span>
+            <h3 class="font-display text-3xl sm:text-4xl text-[#F4510B] mb-2">
+              Papá Toy's
+            </h3>
+            <p class="text-sm sm:text-base text-slate-200 font-medium leading-relaxed mb-6">
+              5700, C. Paloma Negra 214, Benito Juárez, 57000 Cdad. Nezahualcóyotl, Méx.
+            </p>
+
+            <!-- Tarjeta de Horarios Oficiales (Fiel a la Referencia) -->
+            <div class="bg-white/5 border border-white/10 rounded-2xl p-4 sm:p-5 shadow-inner">
+              <div class="flex items-center justify-between pb-3 border-b border-white/10 mb-3">
+                <div class="flex items-center gap-2.5">
+                  <span class="text-xl">⏰</span>
+                  <h4 class="font-bold text-sm sm:text-base text-white">Horario de Servicio</h4>
+                </div>
+                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-[#F4510B]/20 text-[#F4510B] border border-[#F4510B]/30">
+                  <span>Martes a Domingo: 4:00 PM – 10:00 PM</span>
+                </span>
+              </div>
+
+              <!-- Lista Detallada de Días -->
+              <div class="space-y-1.5 text-xs sm:text-sm">
+                <div class="flex items-center justify-between py-1 border-b border-white/5">
+                  <span class="text-slate-300 font-medium">Martes</span>
+                  <span class="font-bold text-white">4:00 PM – 10:00 PM</span>
+                </div>
+                <div class="flex items-center justify-between py-1 border-b border-white/5">
+                  <span class="text-slate-300 font-medium">Miércoles</span>
+                  <span class="font-bold text-white">4:00 PM – 10:00 PM</span>
+                </div>
+                <div class="flex items-center justify-between py-1 border-b border-white/5">
+                  <span class="text-slate-300 font-medium">Jueves</span>
+                  <span class="font-bold text-white">4:00 PM – 10:00 PM</span>
+                </div>
+                <div class="flex items-center justify-between py-1 border-b border-white/5">
+                  <span class="text-slate-300 font-medium">Viernes</span>
+                  <span class="font-bold text-white">4:00 PM – 10:00 PM</span>
+                </div>
+                <div class="flex items-center justify-between py-1 border-b border-white/5">
+                  <span class="text-slate-300 font-medium">Sábado</span>
+                  <span class="font-bold text-white">4:00 PM – 10:00 PM</span>
+                </div>
+                <div class="flex items-center justify-between py-1 border-b border-white/5">
+                  <span class="text-slate-300 font-medium">Domingo</span>
+                  <span class="font-bold text-white">4:00 PM – 10:00 PM</span>
+                </div>
+                <div class="flex items-center justify-between pt-2">
+                  <span class="text-slate-400 font-medium">Lunes</span>
+                  <span class="font-bold text-rose-400 bg-rose-950/40 border border-rose-800/40 px-2.5 py-0.5 rounded-md">Cerrado</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Servicios Disponibles -->
+            <div class="grid grid-cols-2 gap-3 mt-4">
+              <div class="bg-white/5 border border-white/10 rounded-xl p-3 flex items-center gap-2.5">
+                <span class="text-lg">🍟</span>
+                <span class="text-xs font-semibold text-slate-200">Consumo en local y para llevar</span>
+              </div>
+              <div class="bg-white/5 border border-white/10 rounded-xl p-3 flex items-center gap-2.5">
+                <span class="text-lg">🛵</span>
+                <span class="text-xs font-semibold text-slate-200">Pedidos por WhatsApp</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Botones de Acción -->
+          <div class="pt-2 flex flex-col sm:flex-row gap-3">
+            <a href="https://www.google.com/maps/place/Papas+Toy%E2%80%99s/@19.4113003,-99.0145307,17z/data=!3m1!4b1!4m6!3m5!1s0x85d1fd0064b500c9:0x4ee709b37c5293ac!8m2!3d19.4113003!4d-99.0145307!16s%2Fg%2F11zfmldssx?entry=ttu&g_ep=EgoyMDI2MTEyMy4wIKXMDSoASAFQAw%3D%3D" target="_blank" rel="noopener noreferrer" class="btn-tactile btn-orange-glow inline-flex items-center justify-center gap-2.5 bg-[#F4510B] hover:bg-[#DC3E00] text-white text-sm sm:text-base font-bold px-6 py-3.5 rounded-2xl shadow-xl transition-all">
+              <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24">
+                <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/>
+              </svg>
+              <span>Abrir en Google Maps</span>
+            </a>
+            <button onclick="window.openOrderModal()" class="btn-tactile inline-flex items-center justify-center gap-2 bg-white hover:bg-[#FFF5E4] text-[#101A30] text-sm sm:text-base font-bold px-6 py-3.5 rounded-2xl shadow-md transition-all">
+              <span>Hacer Pedido</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Columna Mapa Interactivo Iframe con Marco Premium -->
+        <div class="lg:col-span-7 h-[420px] sm:h-[480px] rounded-3xl overflow-hidden shadow-2xl border-2 border-white/15 relative group">
+          <!-- Badge Flotante sobre el Mapa -->
+          <div class="absolute top-4 left-4 z-10 bg-[#101A30]/90 backdrop-blur-md border border-white/20 px-3.5 py-1.5 rounded-full text-xs font-bold text-white shadow-lg flex items-center gap-2 select-none">
+            <span class="text-sm">🍟</span>
+            <span>Papá Toy's · Paloma Negra 214</span>
+          </div>
+
+          <iframe 
+            title="Ubicación de Papas Toy's en Google Maps" 
+            src="https://maps.google.com/maps?q=19.4113003,-99.0145307&hl=es&z=17&output=embed" 
+            class="w-full h-full border-0 filter contrast-[1.02]" 
+            allowfullscreen="" 
+            loading="lazy" 
+            referrerpolicy="no-referrer-when-downgrade">
+          </iframe>
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- Onda Inferior Orgánica hacia Sección CTA Naranja -->
+    <div class="w-full overflow-hidden leading-none -mb-1">
+      <svg viewBox="0 0 1440 60" fill="none" class="w-full h-8 sm:h-14 block" preserveAspectRatio="none">
+        <path d="M0,0 C360,40 720,10 1080,45 C1260,60 1380,25 1440,35 L1440,60 L0,60 Z" fill="#F4510B"/>
+      </svg>
+    </div>
+  </section>
+
+  <!-- =======================================================================
+       H. CTA FINAL (FONDO NARANJA INTENSO)
+       ======================================================================= -->
+  <section class="relative bg-gradient-to-r from-[#F4510B] via-[#FA4101] to-[#F4510B] text-white py-14 sm:py-20 overflow-hidden shadow-2xl">
+    <!-- Mascota Watermark Izquierda -->
+    <div class="absolute -left-6 sm:left-4 top-1/2 -translate-y-1/2 opacity-20 pointer-events-none select-none">
+      <img src="assets/mascot/cta-mascot-watermark.png" alt="Mascota Papá Toy" class="w-36 sm:w-48 md:w-56 h-auto">
+    </div>
+
+    <!-- Papas Preparadas Derecha -->
+    <div class="absolute -right-6 sm:right-4 md:right-8 lg:right-12 top-1/2 -translate-y-1/2 pointer-events-none select-none hidden sm:block">
+      <img src="images/Antojo dere.png" alt="Papas Preparadas Papá Toy" class="w-44 sm:w-52 md:w-64 lg:w-72 h-auto drop-shadow-2xl animate-float rounded-3xl object-cover shadow-2xl border-2 border-white/20 rotate-3">
+    </div>
+
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 relative z-10 text-center">
+      <!-- Título Cursivo Flow -->
+      <h2 class="font-flow font-bold text-4xl sm:text-5xl md:text-6xl text-white mb-3 tracking-tight drop-shadow-md">
+        ¿Listo para tu antojo?
+      </h2>
+      <p class="text-white/95 text-base sm:text-xl font-medium max-w-xl mx-auto mb-8 leading-relaxed">
+        Haz tu pedido ahora y disfruta de las mejores papas preparadas con todo el sabor de Papá Toy.
+      </p>
+
+      <!-- Botón Blanco CTA WhatsApp -->
+      <div class="inline-block">
+        <button onclick="window.openOrderModal()" class="btn-tactile btn-white-glow bg-white hover:bg-[#FFF5E4] text-[#F4510B] text-base sm:text-lg font-extrabold px-8 sm:px-10 py-3.5 sm:py-4 rounded-full flex items-center justify-center gap-3 shadow-xl mx-auto">
+          <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24">
+            <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.007c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86.174.086.275.073.376-.044.101-.116.433-.506.549-.68.116-.173.231-.145.39-.086s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824zm-3.423-14.416c-6.627 0-12 5.373-12 12 0 2.159.57 4.184 1.564 5.938l-1.564 5.822 5.955-1.561c1.716.94 3.676 1.477 5.767 1.477 6.627 0 12-5.373 12-12s-5.373-12-12-12z"/>
+          </svg>
+          <span>Haz tu pedido</span>
+        </button>
+      </div>
+      <p class="text-xs sm:text-sm text-white/80 mt-4 font-medium">⚡ Atención inmediata · Martes a Domingo de 4:00 PM a 10:00 PM (Lunes cerrado)</p>
+    </div>
+  </section>
+
+  <!-- =======================================================================
+       H. FOOTER (FONDO AZUL MARINO)
+       ======================================================================= -->
+  <footer id="contacto" class="bg-[#101A30] text-white pt-16 pb-12 border-t border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <!-- Fila Principal Footer (Fiel a la Referencia) -->
+      <div class="flex flex-col md:flex-row items-center justify-between gap-8 pb-12 border-b border-white/10">
+        
+        <!-- Logo Papá Toy Oficial -->
+        <div class="flex flex-col items-center md:items-start gap-2">
+          <img src="images/Logo sin fondo.png" alt="Papá Toy Logo" class="h-14 w-auto object-contain">
+          <p class="text-xs text-slate-300 font-medium">Papas preparadas con todo el flow</p>
+        </div>
+
+        <!-- Redes Sociales y Frase -->
+        <div class="flex flex-col items-center gap-3">
+          <div class="flex items-center gap-4">
+            <!-- TikTok -->
+            <a href="https://tiktok.com" target="_blank" rel="noopener noreferrer" class="w-10 h-10 rounded-full bg-white/10 hover:bg-[#F4510B] flex items-center justify-center transition-colors duration-200" aria-label="TikTok Papá Toy">
+              <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24">
+                <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1.04-.1z"/>
+              </svg>
+            </a>
+            <!-- Instagram -->
+            <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="w-10 h-10 rounded-full bg-white/10 hover:bg-[#F4510B] flex items-center justify-center transition-colors duration-200" aria-label="Instagram Papá Toy">
+              <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24">
+                <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+              </svg>
+            </a>
+            <!-- Facebook -->
+            <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" class="w-10 h-10 rounded-full bg-white/10 hover:bg-[#F4510B] flex items-center justify-center transition-colors duration-200" aria-label="Facebook Papá Toy">
+              <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24">
+                <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
+              </svg>
+            </a>
+          </div>
+          <span class="font-flow font-bold text-lg sm:text-xl text-[#F4510B] tracking-wide">
+            ¡Síguenos en nuestras redes!
+          </span>
+        </div>
+
+        <!-- Ubicación / Información Oficial con Link Google Maps -->
+        <a href="https://www.google.com/maps/place/Papas+Toy%E2%80%99s/@19.4113003,-99.0145307,17z/data=!3m1!4b1!4m6!3m5!1s0x85d1fd0064b500c9:0x4ee709b37c5293ac!8m2!3d19.4113003!4d-99.0145307!16s%2Fg%2F11zfmldssx?entry=ttu&g_ep=EgoyMDI2MTEyMy4wIKXMDSoASAFQAw%3D%3D" target="_blank" rel="noopener noreferrer" class="flex items-center gap-3 group hover:opacity-95 transition-opacity" aria-label="Abrir dirección de Papas Toy's en Google Maps">
+          <div class="w-10 h-10 rounded-full bg-[#F4510B]/20 text-[#F4510B] flex items-center justify-center text-xl flex-shrink-0 group-hover:scale-110 transition-transform">
+            📍
+          </div>
+          <div>
+            <h4 class="font-bold text-sm text-white">Paloma Negra 214, Neza</h4>
+            <p class="text-xs text-slate-300 font-medium group-hover:text-[#F4510B] transition-colors">Ver en Google Maps ↗</p>
+          </div>
+        </a>
+
+      </div>
+
+      <!-- Copyright y Créditos -->
+      <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-300 font-medium">
+        <p>© 2026 Papá Toy. Todos los derechos reservados.</p>
+        <div class="flex items-center gap-4">
+          <a href="#inicio" class="hover:text-white transition-colors">Inicio</a>
+          <span>·</span>
+          <a href="#menu" class="hover:text-white transition-colors">Menú</a>
+          <span>·</span>
+          <a href="#nosotros" class="hover:text-white transition-colors">Nosotros</a>
+          <span>·</span>
+          <a href="#contacto" class="hover:text-white transition-colors">Ubicación</a>
+        </div>
+      </div>
+
+    </div>
+  </footer>
+
+  <!-- =======================================================================
+       I. MODAL CONFIGURADOR DE PEDIDO WHATSAPP (INTERACTIVO)
+       ======================================================================= -->
+  <div id="order-modal" class="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 hidden">
+    <!-- Telón de fondo oscuro con desenfoque -->
+    <div id="order-modal-backdrop" class="fixed inset-0 modal-backdrop opacity-0 transition-opacity duration-200" onclick="window.closeOrderModal()"></div>
+
+    <!-- Contenido del Diálogo -->
+    <div class="bg-white rounded-3xl max-w-lg w-full max-h-[90vh] overflow-y-auto p-6 sm:p-8 relative shadow-2xl modal-content transform scale-95 border-2 border-[#F0C49B] z-10 opacity-0 transition-all duration-200">
+      
+      <!-- Botón Cerrar -->
+      <button onclick="window.closeOrderModal()" class="absolute top-5 right-5 text-slate-700 hover:text-[#101A30] p-1.5 rounded-full hover:bg-gray-100 transition-colors" aria-label="Cerrar ventana de pedido">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M6 18L18 6M6 6l12 12"/>
+        </svg>
+      </button>
+
+      <!-- Encabezado del Modal -->
+      <div class="flex items-center gap-4 pb-4 border-b border-gray-100">
+        <div id="modal-product-img-wrap" class="w-16 h-16 rounded-2xl bg-[#FFF0E8] border border-[#F4510B]/30 flex items-center justify-center text-3xl flex-shrink-0 select-none">
+          🍟
+        </div>
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-[#F4510B]">Personaliza tu Antojo</span>
+          <h3 id="modal-product-name" class="font-display text-2xl text-[#101A30]">Papas Clásicas</h3>
+          <p id="modal-product-desc" class="text-xs text-slate-700 font-medium">El clásico que nunca falla</p>
+        </div>
+      </div>
+
+      <!-- Selección de Tamaño -->
+      <div class="mt-5">
+        <label class="block text-xs font-bold uppercase tracking-wider text-[#101A30] mb-2">1. Selecciona el tamaño</label>
+        <div class="grid grid-cols-3 gap-2">
+          <label class="size-option-label flex flex-col items-center justify-center p-3 rounded-xl border border-[#F4510B] bg-[#FFF0E8] cursor-pointer text-center transition-all">
+            <input type="radio" name="order-size" value="Chica" data-extra="0" class="sr-only" checked>
+            <span class="text-sm font-bold text-[#101A30]">Chica</span>
+            <span class="text-xs text-[#F4510B] font-semibold">Incluida</span>
+          </label>
+          <label class="size-option-label flex flex-col items-center justify-center p-3 rounded-xl border border-gray-200 hover:border-[#F4510B]/50 cursor-pointer text-center transition-all">
+            <input type="radio" name="order-size" value="Mediana" data-extra="20" class="sr-only">
+            <span class="text-sm font-bold text-[#101A30]">Mediana</span>
+            <span class="text-xs text-slate-700 font-semibold">+ $20</span>
+          </label>
+          <label class="size-option-label flex flex-col items-center justify-center p-3 rounded-xl border border-gray-200 hover:border-[#F4510B]/50 cursor-pointer text-center transition-all">
+            <input type="radio" name="order-size" value="Grande" data-extra="35" class="sr-only">
+            <span class="text-sm font-bold text-[#101A30]">Grande</span>
+            <span class="text-xs text-slate-700 font-semibold">+ $35</span>
+          </label>
+        </div>
+      </div>
+
+      <!-- Selección de Toppings Extra -->
+      <div class="mt-5">
+        <label class="block text-xs font-bold uppercase tracking-wider text-[#101A30] mb-2">2. Toppings Opcionales</label>
+        <div class="space-y-2">
+          <label class="flex items-center justify-between p-2.5 rounded-xl border border-gray-200 hover:bg-gray-50 cursor-pointer text-sm">
+            <span class="flex items-center gap-2">
+              <input type="checkbox" name="order-topping" value="Extra Queso Cheddar" data-price="15" class="rounded text-[#F4510B] focus:ring-[#F4510B]">
+              <span class="font-medium text-[#101A30]">Extra Queso Cheddar Caliente</span>
+            </span>
+            <span class="text-xs font-bold text-[#F4510B]">+ $15</span>
+          </label>
+          <label class="flex items-center justify-between p-2.5 rounded-xl border border-gray-200 hover:bg-gray-50 cursor-pointer text-sm">
+            <span class="flex items-center gap-2">
+              <input type="checkbox" name="order-topping" value="Tocino Crujiente" data-price="18" class="rounded text-[#F4510B] focus:ring-[#F4510B]">
+              <span class="font-medium text-[#101A30]">Tocino Crujiente Picado</span>
+            </span>
+            <span class="text-xs font-bold text-[#F4510B]">+ $18</span>
+          </label>
+          <label class="flex items-center justify-between p-2.5 rounded-xl border border-gray-200 hover:bg-gray-50 cursor-pointer text-sm">
+            <span class="flex items-center gap-2">
+              <input type="checkbox" name="order-topping" value="Cheetos Flamin Hot" data-price="15" class="rounded text-[#F4510B] focus:ring-[#F4510B]">
+              <span class="font-medium text-[#101A30]">Lluvia de Cheetos Flamin' Hot</span>
+            </span>
+            <span class="text-xs font-bold text-[#F4510B]">+ $15</span>
+          </label>
+          <label class="flex items-center justify-between p-2.5 rounded-xl border border-gray-200 hover:bg-gray-50 cursor-pointer text-sm">
+            <span class="flex items-center gap-2">
+              <input type="checkbox" name="order-topping" value="Jalapeños en Escabeche" data-price="10" class="rounded text-[#F4510B] focus:ring-[#F4510B]">
+              <span class="font-medium text-[#101A30]">Jalapeños en Escabeche</span>
+            </span>
+            <span class="text-xs font-bold text-[#F4510B]">+ $10</span>
+          </label>
+        </div>
+      </div>
+
+      <!-- Notas adicionales -->
+      <div class="mt-5">
+        <label for="order-notes" class="block text-xs font-bold uppercase tracking-wider text-[#101A30] mb-1">3. Instrucciones o dirección</label>
+        <input type="text" id="order-notes" placeholder="Ej: Sin cebolla, salsas aparte, pasar a recoger..." class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-gray-200 focus:outline-none focus:border-[#F4510B] focus:ring-1 focus:ring-[#F4510B]">
+      </div>
+
+      <!-- Cantidad y Total Estimado -->
+      <div class="mt-6 pt-4 border-t border-gray-100 flex items-center justify-between">
+        <div class="flex items-center gap-3">
+          <span class="text-xs font-bold uppercase tracking-wider text-slate-800">Cantidad:</span>
+          <div class="flex items-center gap-1">
+            <button onclick="window.decrementQty()" class="w-8 h-8 rounded-lg bg-gray-100 hover:bg-gray-200 font-bold text-gray-800 transition-colors flex items-center justify-center">-</button>
+            <span id="order-qty" class="w-8 text-center font-bold text-sm">1</span>
+            <button onclick="window.incrementQty()" class="w-8 h-8 rounded-lg bg-gray-100 hover:bg-gray-200 font-bold text-gray-800 transition-colors flex items-center justify-center">+</button>
+          </div>
+        </div>
+        <div class="text-right">
+          <span class="text-xs text-slate-700 block font-semibold">Total estimado:</span>
+          <span id="order-total-price" class="font-display text-2xl text-[#F4510B] font-bold">$65 MXN</span>
+        </div>
+      </div>
+
+      <!-- Botón de Confirmación WhatsApp -->
+      <div class="mt-6">
+        <button onclick="window.sendWhatsAppOrder()" class="btn-tactile btn-orange-glow w-full bg-[#F4510B] hover:bg-[#DC3E00] text-white font-extrabold py-3.5 rounded-2xl flex items-center justify-center gap-3 shadow-lg text-base">
+          <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24">
+            <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.007c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86.174.086.275.073.376-.044.101-.116.433-.506.549-.68.116-.173.231-.145.39-.086s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824zm-3.423-14.416c-6.627 0-12 5.373-12 12 0 2.159.57 4.184 1.564 5.938l-1.564 5.822 5.955-1.561c1.716.94 3.676 1.477 5.767 1.477 6.627 0 12-5.373 12-12s-5.373-12-12-12z"/>
+          </svg>
+          <span>Confirmar y Enviar a WhatsApp</span>
+        </button>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Contenedor de Notificaciones Toast -->
+  <div id="toast-container" class="toast-container"></div>
+
+  <!-- Scripts de Interacción -->
+  <script src="scripts/app.js"></script>
+</body>
+</html>

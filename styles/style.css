@@ -1,0 +1,376 @@
+/* ==========================================================================
+   PAPÁ TOY — SISTEMA DE ESTILOS Y ANIMACIONES (EMIL KOWALSKI & TASTE SPEC)
+   ========================================================================== */
+
+:root {
+  /* Paleta Oficial Papá Toy */
+  --brand-orange: #F4510B;
+  --brand-orange-hover: #DC3E00;
+  --brand-orange-glow: rgba(244, 81, 11, 0.35);
+  --brand-orange-light: #FFECE3;
+
+  --brand-cream: #FFF5E4;
+  --brand-cream-surface: #FEEBD0;
+  --brand-cream-card: #FBDEBE;
+  --brand-cream-card-hover: #F8D4B0;
+  --brand-cream-border: #F0C49B;
+
+  --brand-navy: #101A30;
+  --brand-navy-card: #172442;
+  --brand-navy-border: #23345A;
+  --brand-navy-glow: rgba(16, 26, 48, 0.25);
+
+  --brand-yellow: #FF9F1C;
+  --brand-gold: #FFAA00;
+  --brand-white: #FFFFFF;
+
+  /* Tipografías */
+  --font-display: 'Lilita One', cursive, sans-serif;
+  --font-flow: 'Kalam', cursive, sans-serif;
+  --font-body: 'Outfit', system-ui, -apple-system, sans-serif;
+
+  /* Emil Kowalski Animation Easing Curves */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+
+  /* Sombras Táctiles */
+  --shadow-sm: 0 2px 4px rgba(16, 26, 48, 0.04);
+  --shadow-md: 0 6px 16px rgba(16, 26, 48, 0.08);
+  --shadow-lg: 0 12px 28px rgba(16, 26, 48, 0.12);
+  --shadow-orange: 0 8px 24px rgba(244, 81, 11, 0.35);
+  --shadow-card: 0 10px 25px -5px rgba(16, 26, 48, 0.06), 0 8px 10px -6px rgba(16, 26, 48, 0.04);
+}
+
+/* --------------------------------------------------------------------------
+   Navbar Ocultable al Salir del Hero (Emil Kowalski curve)
+   -------------------------------------------------------------------------- */
+#main-navbar {
+  transition: transform 350ms var(--ease-out), opacity 300ms ease;
+  will-change: transform, opacity;
+}
+
+#main-navbar.navbar-hidden {
+  transform: translateY(-130%);
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* --------------------------------------------------------------------------
+   Configuración Base y Reset
+   -------------------------------------------------------------------------- */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 80px;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  font-family: var(--font-body);
+  background-color: var(--brand-cream);
+  color: var(--brand-navy);
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Personalización de selección de texto */
+::selection {
+  background-color: var(--brand-orange);
+  color: #FFFFFF;
+}
+
+/* Scrollbar refinado */
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: var(--brand-cream-surface);
+}
+::-webkit-scrollbar-thumb {
+  background: #E58752;
+  border-radius: 9999px;
+  border: 2px solid var(--brand-cream-surface);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--brand-orange);
+}
+
+/* --------------------------------------------------------------------------
+   Clases de Tipografía
+   -------------------------------------------------------------------------- */
+/* --------------------------------------------------------------------------
+   Jerarquía Tipográfica Explícita (Escala Modular > 1.25x)
+   -------------------------------------------------------------------------- */
+h1 {
+  font-size: clamp(2.75rem, 6.5vw, 5.5rem);
+  line-height: 0.95;
+  letter-spacing: -0.03em;
+}
+
+h2 {
+  font-size: clamp(2rem, 4.5vw, 3.5rem);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+h3 {
+  font-size: clamp(1.35rem, 2.5vw, 1.85rem);
+  line-height: 1.25;
+}
+
+h4 {
+  font-size: clamp(1.05rem, 1.8vw, 1.35rem);
+  line-height: 1.35;
+}
+
+p {
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-flow {
+  font-family: var(--font-flow);
+}
+
+.font-body {
+  font-family: var(--font-body);
+}
+
+/* --------------------------------------------------------------------------
+   Microinteracciones Táctiles (Emil Kowalski Spec)
+   -------------------------------------------------------------------------- */
+.btn-tactile {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 160ms var(--ease-out), 
+              box-shadow 160ms var(--ease-out), 
+              background-color 160ms var(--ease-out),
+              color 160ms var(--ease-out);
+  cursor: pointer;
+  user-select: none;
+  touch-action: manipulation;
+}
+
+.btn-tactile:hover {
+  transform: translateY(-2px);
+}
+
+.btn-tactile:active {
+  transform: scale(0.96) translateY(0);
+}
+
+.btn-orange-glow {
+  box-shadow: 0 4px 14px rgba(244, 81, 11, 0.4);
+}
+.btn-orange-glow:hover {
+  box-shadow: 0 8px 24px rgba(244, 81, 11, 0.5);
+}
+
+.btn-white-glow {
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12);
+}
+.btn-white-glow:hover {
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18);
+}
+
+/* Tarjeta interactiva con elevación suave */
+.card-tactile {
+  transition: transform 220ms var(--ease-out), 
+              box-shadow 220ms var(--ease-out),
+              border-color 220ms var(--ease-out);
+}
+.card-tactile:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-lg);
+  border-color: #E6B588;
+}
+
+/* Zoom suave de imagen en tarjeta */
+.img-zoom {
+  transition: transform 350ms var(--ease-out);
+  will-change: transform;
+}
+.card-tactile:hover .img-zoom {
+  transform: scale(1.04);
+}
+
+/* --------------------------------------------------------------------------
+   Doodles, Sparks y Destellos Flotantes
+   -------------------------------------------------------------------------- */
+@keyframes floatGentle {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-8px) rotate(2deg);
+  }
+}
+
+@keyframes floatReverse {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(8px) rotate(-2deg);
+  }
+}
+
+@keyframes pulseSubtle {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.95;
+  }
+  50% {
+    transform: scale(1.03);
+    opacity: 1;
+  }
+}
+
+@keyframes wiggleMascot {
+  0%, 100% {
+    transform: rotate(0deg);
+  }
+  25% {
+    transform: rotate(-1.5deg);
+  }
+  75% {
+    transform: rotate(1.5deg);
+  }
+}
+
+.animate-float {
+  animation: floatGentle 4.5s ease-in-out infinite;
+}
+
+.animate-float-reverse {
+  animation: floatReverse 5s ease-in-out infinite;
+}
+
+.animate-pulse-subtle {
+  animation: pulseSubtle 3s ease-in-out infinite;
+}
+
+.mascot-wiggle {
+  animation: wiggleMascot 6s ease-in-out infinite;
+  transform-origin: bottom center;
+}
+
+/* --------------------------------------------------------------------------
+   Animaciones de Entrada (Scroll Reveal Progresivo)
+   -------------------------------------------------------------------------- */
+.reveal-on-scroll {
+  opacity: 1;
+  transform: none;
+}
+
+/* Solo animar si el navegador soporta IntersectionObserver y no es pantalla de captura */
+@supports (animation-timeline: view()) {
+  /* Si quisiéramos animación basada en scroll nativa */
+}
+
+
+/* Stagger delays */
+.delay-100 { transition-delay: 100ms; }
+.delay-150 { transition-delay: 150ms; }
+.delay-200 { transition-delay: 200ms; }
+.delay-250 { transition-delay: 250ms; }
+.delay-300 { transition-delay: 300ms; }
+.delay-400 { transition-delay: 400ms; }
+
+/* --------------------------------------------------------------------------
+   Divisores Orgánicos Ondulados (Wave Dividers)
+   -------------------------------------------------------------------------- */
+.wave-divider {
+  width: 100%;
+  overflow: hidden;
+  line-height: 0;
+}
+.wave-divider svg {
+  position: relative;
+  display: block;
+  width: calc(100% + 1.3px);
+  height: 38px;
+}
+@media (min-width: 768px) {
+  .wave-divider svg {
+    height: 54px;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Detalles de Marca Específicos
+   -------------------------------------------------------------------------- */
+/* Título Hero con inclinación de flow */
+.hero-flow-badge {
+  display: inline-block;
+  transform: rotate(-3deg);
+  text-shadow: 0 2px 8px rgba(244, 81, 11, 0.15);
+}
+
+/* Insignia de calificación flotante */
+.rating-pill {
+  padding: 10px 16px;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  background: rgba(255, 255, 255, 0.92);
+  box-shadow: 0 8px 20px rgba(16, 26, 48, 0.08);
+}
+
+/* Modal y Backdrop */
+.modal-backdrop {
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  background-color: rgba(16, 26, 48, 0.65);
+  transition: opacity 250ms var(--ease-out);
+}
+
+.modal-content {
+  transition: transform 280ms var(--ease-spring), opacity 250ms var(--ease-out);
+}
+
+/* Toast Notificación */
+.toast-container {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  pointer-events: none;
+}
+
+.toast-item {
+  pointer-events: auto;
+  transform-origin: bottom right;
+  transition: transform 240ms var(--ease-spring), opacity 200ms var(--ease-out);
+}
+
+/* --------------------------------------------------------------------------
+   Accesibilidad (Prefers-Reduced-Motion)
+   -------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .reveal-on-scroll {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}

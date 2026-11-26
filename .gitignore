@@ -1,0 +1,14 @@
+# Agent & Tooling directories
+.agent/
+.agents/
+.aider-desk/
+.gemini/
+.impeccable/
+skills-lock.json
+
+# OS & Editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
